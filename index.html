@@ -329,12 +329,24 @@ figcaption{margin-top:.85rem;font-size:.85rem;color:var(--fg-3);max-width:52ch}
 
 /* about */
 .about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem clamp(3rem,6vw,6rem)}
-.about-col h3{font-size:1.05rem;margin-bottom:1.25rem}
-.skills{border-top:1px solid var(--border-soft)}
-.skills>div{padding:1rem 0;border-bottom:1px solid var(--border-soft)}
-.skills dt{font-size:.78rem;font-weight:700;letter-spacing:.01em;color:var(--fg-3);margin-bottom:.35rem}
-.skills dd{font-size:.95rem;color:var(--fg-2)}
-.skills dd b{color:var(--fg);font-weight:600}
+.about-col h3,.edu h3,.stack-wrap h3{font-size:1.05rem;margin-bottom:1.25rem}
+.edu{margin-bottom:3.5rem}
+.edu-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.35rem 2rem;padding:1.2rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.edu-name{font-size:clamp(1.15rem,1rem + .6vw,1.4rem);font-weight:700;letter-spacing:-.015em;color:var(--fg)}
+.edu-meta{font-size:.92rem;font-weight:600;color:var(--fg-2)}
+.edu-meta .mono{margin-right:.5em;font-size:.8rem;font-weight:400;color:var(--fg-3)}
+.lang{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin-top:.25rem}
+.lang>div{padding-top:.9rem;border-top:1px solid var(--border)}
+.lang-k{font-size:.78rem;font-weight:700;color:var(--fg-3)}
+.lang-v{margin-top:.2rem;font-size:1.5rem;font-weight:700;letter-spacing:-.02em;line-height:1.35;color:var(--fg)}
+.lang-m{margin-top:.15rem;font-size:.82rem;color:var(--fg-3)}
+.lang-m .mono,.lang-m.mono{font-size:.78rem}
+.stack-wrap{margin-top:4.5rem}
+.stack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.25rem clamp(1.5rem,3vw,3rem)}
+.stack>div{padding-top:.9rem;border-top:1px solid var(--border)}
+.stack dt{margin-bottom:.4rem;font-size:.78rem;font-weight:700;color:var(--accent)}
+.stack dd{padding-left:.9em;text-indent:-.9em;font-size:.93rem;line-height:1.8;color:var(--fg)}
+.stack-wrap .aw-more{margin-top:1.5rem}
 .plain{list-style:none;border-top:1px solid var(--border-soft)}
 .plain li{padding:.95rem 0;border-bottom:1px solid var(--border-soft);font-size:.95rem;color:var(--fg-2)}
 .plain b{color:var(--fg);font-weight:600}
@@ -344,7 +356,6 @@ figcaption{margin-top:.85rem;font-size:.85rem;color:var(--fg-3);max-width:52ch}
 .awards .y{font-family:var(--mono);font-size:.78rem;color:var(--fg-3);width:5.5rem;padding-right:1rem;white-space:nowrap}
 .awards .r{text-align:right;font-weight:700;white-space:nowrap;padding-left:1rem}
 .awards .top .r{color:var(--accent)}
-.skills .sub{display:block;margin-top:.2rem;font-size:.82rem;color:var(--fg-3)}
 .aw-more{margin-top:.7rem}
 .use-list{list-style:none;margin-top:.4rem;font-size:.86rem;color:var(--fg-2)}
 .use-list li{padding:.25rem 0}
@@ -400,6 +411,8 @@ figcaption{margin-top:.85rem;font-size:.85rem;color:var(--fg-3);max-width:52ch}
   .rows .row{grid-template-columns:4rem 1fr;grid-template-rows:auto auto}
   .rows .d{grid-column:2}
   .awards .y{width:4.5rem}
+  .stack{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.25rem}
+  .lang-v{font-size:1.25rem}
   .kmetrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem 1.5rem}
   .kmetrics dd{font-size:clamp(1.25rem,.9rem + 1.6vw,1.6rem);white-space:nowrap}
 }
@@ -762,17 +775,14 @@ figcaption{margin-top:.85rem;font-size:.85rem;color:var(--fg-3);max-width:52ch}
   <section class="sec" id="about">
     <div class="shell">
       <div class="sec-head"><h2>About</h2></div>
+      <div class="edu">
+        <h3>Education</h3>
+        <p class="edu-row"><span class="edu-name">한국항공대학교 소프트웨어학과</span><span class="edu-meta"><span class="mono">2027.02</span>졸업 예정</span></p>
+      </div>
       <div class="about-grid">
         <div class="about-col">
           <p class="prose" style="color:var(--fg-2)">로그와 지표를 보며 서비스를 고쳐 나가는 일을 좋아합니다.</p>
           <p class="prose" style="color:var(--fg-2);margin-top:1.1rem">설계 결정과 트러블슈팅은 대부분 <span class="nb"><a class="lk ext" href="https://qktjwl123.tistory.com/" target="_blank" rel="noopener">기술 블로그</a>에</span> 남겼습니다. 2024년 3월부터 비공개 글을 포함해 200편 이상 썼습니다.</p>
-          <h3 style="margin-top:3rem">Education</h3>
-          <table class="awards">
-            <tbody>
-              <tr><td class="y">2027.02</td><td>한국항공대학교 소프트웨어학과</td><td class="r">졸업 예정</td></tr>
-              <tr><td class="y">2014 — 2018</td><td>중국 톈진 국제학교</td><td class="r">재학</td></tr>
-            </tbody>
-          </table>
           <h3 style="margin-top:3rem">Experience</h3>
           <table class="awards">
             <tbody>
@@ -780,25 +790,12 @@ figcaption{margin-top:.85rem;font-size:.85rem;color:var(--fg-3);max-width:52ch}
               <tr><td class="y">2026.09 —</td><td><a class="lk ext" href="https://sites.google.com/view/stil-lab/home" target="_blank" rel="noopener">STIL Lab</a>, 한국항공대 AI융합대학</td><td class="r">학부연구생</td></tr>
             </tbody>
           </table>
-          <h3 style="margin-top:3rem">Technical Skills</h3>
-          <dl class="skills">
-            <div><dt>언어</dt><dd><b>Python, TypeScript, C++</b></dd></div>
-            <div><dt>ML, LLM</dt><dd><b>PyTorch, CatBoost, Hugging Face Transformers, OpenAI API</b></dd></div>
-            <div><dt>AI 시스템</dt><dd><b>키워드 검색 기반 RAG, RAGAS, human&nbsp;evaluation, 멀티 에이전트 실험 운영</b></dd></div>
-            <div><dt>Backend, Infra</dt><dd><b>FastAPI, SQLite, Docker, AWS Lightsail, Vercel, pytest, GitHub Actions</b></dd></div>
-            <div><dt>Frontend</dt><dd><b>Next.js, React</b></dd></div>
-            <div><dt>협업, 도구</dt><dd><b>Git/GitHub, Figma, Notion, Jira, Slack, Claude Code, Codex</b></dd></div>
-          </dl>
-          <details class="row-more aw-more">
-            <summary>기술별 사용처</summary>
-            <ul class="use-list">
-              <li><b>언어</b> 제품은 Python과 TypeScript, 알고리즘 대회는 C++</li>
-              <li><b>ML, LLM</b> exoDRO, LG Aimers 9기, Dacon, KAU Notice&nbsp;Hub</li>
-              <li><b>AI 시스템</b> KAU Notice&nbsp;Hub, Dacon</li>
-              <li><b>Backend, Infra</b> KAU Notice&nbsp;Hub</li>
-              <li><b>Frontend</b> KAU Notice&nbsp;Hub, WeBand</li>
-            </ul>
-          </details>
+          <h3 style="margin-top:3rem">Leadership &amp; Activities</h3>
+          <ul class="plain">
+            <li><b>교내 멘토링 프로그램 10회</b><span class="sub">알고리즘, 자료구조, AI&nbsp;에이전트&nbsp;활용법, <span class="nb">AI로 공부하는 법,</span> <span class="nb">진로 상담 등</span></span></li>
+            <li><b>클라이밍 동아리 Hands On Top! 창립</b><span class="sub">70명 규모, 교내 지원 프로그램 100여 팀 중&nbsp;6팀 선정</span></li>
+            <li><b>자라섬 재즈 페스티벌 자원봉사</b><span class="sub">해외 아티스트 영어 통역, 현장 운영</span></li>
+          </ul>
         </div>
         <div class="about-col">
           <h3>Awards</h3>
@@ -829,18 +826,32 @@ figcaption{margin-top:.85rem;font-size:.85rem;color:var(--fg-3);max-width:52ch}
             </tbody>
           </table>
           <h3 style="margin-top:3rem">Languages</h3>
-          <table class="awards">
-            <tbody>
-              <tr><td class="y">2026.02</td><td>TOEIC<span class="note">영어 회화: 국제학교 4년(2014–2018) 영어 수업</span></td><td class="r">890</td></tr>
-            </tbody>
-          </table>
-          <h3 style="margin-top:3rem">Leadership &amp; Activities</h3>
-          <ul class="plain">
-            <li><b>교내 멘토링 프로그램 10회</b><span class="sub">알고리즘, 자료구조, AI&nbsp;에이전트&nbsp;활용법, <span class="nb">AI로 공부하는 법,</span> <span class="nb">진로 상담 등</span></span></li>
-            <li><b>클라이밍 동아리 Hands On Top! 창립</b><span class="sub">70명 규모, 교내 지원 프로그램 100여 팀 중&nbsp;6팀 선정</span></li>
-            <li><b>자라섬 재즈 페스티벌 자원봉사</b><span class="sub">해외 아티스트 영어 통역, 현장 운영</span></li>
-          </ul>
+          <div class="lang">
+            <div><p class="lang-k">TOEIC</p><p class="lang-v">890</p><p class="lang-m mono">2026.02</p></div>
+            <div><p class="lang-k">영어 회화</p><p class="lang-v">국제학교 4년</p><p class="lang-m">중국 톈진 <span class="mono">2014 — 2018</span></p></div>
+          </div>
         </div>
+      </div>
+      <div class="stack-wrap">
+        <h3>Technical Skills</h3>
+        <dl class="stack">
+          <div><dt>언어</dt><dd>Python</dd><dd>TypeScript</dd><dd>C++</dd></div>
+          <div><dt>ML, LLM</dt><dd>PyTorch</dd><dd>CatBoost</dd><dd>Hugging Face Transformers</dd><dd>OpenAI API</dd></div>
+          <div><dt>AI 시스템</dt><dd>키워드 검색 기반 RAG</dd><dd>RAGAS</dd><dd>human evaluation</dd><dd>멀티 에이전트 실험 운영</dd></div>
+          <div><dt>Backend, Infra</dt><dd>FastAPI</dd><dd>SQLite</dd><dd>Docker</dd><dd>AWS Lightsail</dd><dd>Vercel</dd><dd>pytest</dd><dd>GitHub Actions</dd></div>
+          <div><dt>Frontend</dt><dd>Next.js</dd><dd>React</dd></div>
+          <div><dt>협업, 도구</dt><dd>Git/GitHub</dd><dd>Figma</dd><dd>Notion</dd><dd>Jira</dd><dd>Slack</dd><dd>Claude Code</dd><dd>Codex</dd></div>
+        </dl>
+        <details class="row-more aw-more">
+          <summary>기술별 사용처</summary>
+          <ul class="use-list">
+            <li><b>언어</b> 제품은 Python과 TypeScript, 알고리즘 대회는 C++</li>
+            <li><b>ML, LLM</b> exoDRO, LG Aimers 9기, Dacon, KAU Notice&nbsp;Hub</li>
+            <li><b>AI 시스템</b> KAU Notice&nbsp;Hub, Dacon</li>
+            <li><b>Backend, Infra</b> KAU Notice&nbsp;Hub</li>
+            <li><b>Frontend</b> KAU Notice&nbsp;Hub, WeBand</li>
+          </ul>
+        </details>
       </div>
     </div>
   </section>
