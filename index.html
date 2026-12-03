@@ -442,7 +442,7 @@ figcaption{margin-top:.85rem;font-size:.85rem;color:var(--fg-3);max-width:52ch}
       <article class="case" id="notice-hub">
         <p class="meta"><span>2026.04 — Now</span><span class="on">Live</span><span>Next.js</span><span>FastAPI</span><span>SQLite</span><span>RAG</span></p>
         <h3>KAU Notice Hub</h3>
-        <p class="case-lede">약 70개 사이트에 흩어진 교내 공지를 모아 <b>정제하고, 라벨링하고, 직접 만든 평가 세트로 재며</b> 키워드 검색 기반 RAG를 고쳤습니다. 지금 교내 구성원이 쓰고 있습니다.</p>
+        <p class="case-lede">약 70개 사이트에 흩어진 교내 공지를 모아 <b>정제하고, 라벨링하고, 직접 만든 평가 세트로 재며</b> 키워드 검색 기반 RAG를 고쳤습니다.</p>
         <p class="case-links">
           <a class="ext" href="https://kau-notice-hub.app/" target="_blank" rel="noopener">서비스 열어보기</a>
           <a class="ext" href="https://github.com/KAU-HUB-Official" target="_blank" rel="noopener">GitHub</a>
@@ -497,7 +497,7 @@ figcaption{margin-top:.85rem;font-size:.85rem;color:var(--fg-3);max-width:52ch}
             </details>
             <details class="item" id="nh-realuser">
               <summary><span class="i-t">검색 품질 개선</span><span class="i-r">Hit@1 61.1% → 93.7% (생성 510 + 사용자 기반 156문항)</span></summary>
-              <div class="i-b"><p id="nh-label"><span class="lead-in">신분별 공지 필터</span> 공지마다 대상 라벨을 붙여, 사용자가 고른 신분의 공지만 근거로 쓰게 했습니다.</p><p id="nh-rerank"><span class="lead-in">rerank 개선</span> 정렬 로직이 없어 1위가 검색 순서 그대로였던 rerank를, 대상 라벨을 보고 관련도 순으로 고르게 프롬프트와 모델을 바꿨습니다.</p><p><span class="lead-in">동의어 사전과 키워드 추출</span> 검색 실패 대부분이 '졸업식'과 '학위수여식'처럼 표현이 달라 후보에 들지 못한 경우여서, 동의어 사전(28묶음)을 구축하고 키워드 추출 프롬프트와 모델을 바꿨습니다.</p><p><span class="lead-in">미게시 답변 보류</span>수강신청 공지가 올라오기 전에도 "수강신청 언제예요?"라는 질문이 들어와, 지난 일정을 올해 것처럼 답할 위험이 있었습니다. 이번 회차 공지가 없으면 답을 보류하게 해, 개선할 때 보지 않은 미게시 질문 300문항에서 지난 공지로 답한 비율을 17.7%에서 0.3%로 줄였습니다.</p><p><a class="ref ext" href="https://qktjwl123.tistory.com/180" target="_blank" rel="noopener">글: RAG 고찰</a><a class="ref ext" href="https://qktjwl123.tistory.com/181" target="_blank" rel="noopener">글: RAG 평가 도입</a></p></div>
+              <div class="i-b"><p><span class="lead-in">신분별 공지 필터</span> 공지마다 대상 라벨을 붙여, 사용자가 고른 신분의 공지만 근거로 쓰게 했습니다.</p><p id="nh-rerank"><span class="lead-in">rerank 개선</span> 정렬 로직이 없어 1위가 검색 순서 그대로였던 rerank를, 대상 라벨을 보고 관련도 순으로 고르게 프롬프트와 모델을 바꿨습니다.</p><p><span class="lead-in">동의어 사전과 키워드 추출</span> 검색 실패 대부분이 '졸업식'과 '학위수여식'처럼 표현이 달라 후보에 들지 못한 경우여서, 동의어 사전(28묶음)을 구축하고 키워드 추출 프롬프트와 모델을 바꿨습니다.</p><p><span class="lead-in">미게시 답변 보류</span>수강신청 공지가 올라오기 전에도 "수강신청 언제예요?"라는 질문이 들어와, 지난 일정을 올해 것처럼 답할 위험이 있었습니다. 이번 회차 공지가 없으면 답을 보류하게 해, 개선할 때 보지 않은 미게시 질문 300문항에서 지난 공지로 답한 비율을 17.7%에서 0.3%로 줄였습니다.</p><p><a class="ref ext" href="https://qktjwl123.tistory.com/180" target="_blank" rel="noopener">글: RAG 고찰</a><a class="ref ext" href="https://qktjwl123.tistory.com/181" target="_blank" rel="noopener">글: RAG 평가 도입</a></p></div>
             </details>
             <details class="item" id="nh-defense">
               <summary><span class="i-t">운영 중 찾은 결함 및 방어</span><span class="i-r">메모리 부족 해결, 요청 크기·비용·접근 경로 제한, 검색 결함 4건 수정</span></summary>
@@ -550,7 +550,7 @@ figcaption{margin-top:.85rem;font-size:.85rem;color:var(--fg-3);max-width:52ch}
       <article class="case">
         <p class="meta"><span>2026.09 — Now</span><span class="on">In progress</span><span class="role">Lead</span><span>RAG</span><span>Temporal retrieval</span></p>
         <h3>최신 공지가 정답이 아닐 때 — 반복 게시 공지의 대상별 미게시 판단</h3>
-        <p class="case-lede">KAU Notice&nbsp;Hub 운영 중 본 검색 실패에서 출발한 논문 작업으로, 문제 정의부터 <b>3년치 공지 데이터셋과 평가 질문 구축</b>까지 직접 진행했습니다. 대상 라벨은 <a class="lk jump up" href="#nh-label">KAU Notice&nbsp;Hub</a>에도 적용했습니다.</p>
+        <p class="case-lede">KAU Notice&nbsp;Hub 운영 중 본 검색 실패에서 출발한 논문 작업으로, 문제 정의부터 <b>3년치 공지 데이터셋과 평가 질문 구축</b>까지 직접 진행했습니다.</p>
         <div class="case-body">
           <dl class="kmetrics">
             <div><dt>연구용 공지</dt><dd>7,857</dd></div>
