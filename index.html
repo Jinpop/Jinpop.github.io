@@ -467,17 +467,6 @@ figcaption{margin-top:.85rem;font-size:.85rem;color:var(--fg-3);max-width:52ch}
             <div><dt>3년치 공지</dt><dd>7,857</dd></div>
           </dl>
 
-          <figure class="rag-fig" aria-label="RAG 챗봇 처리 순서. 1 query routing(LLM), 2 retrieval로 후보 15건, 3 rerank(LLM)로 최대 6건, 4 generation(LLM).">
-            <p class="rag-head">RAG 챗봇 처리 순서<span>입력: 질문 + 신분(선택)</span></p>
-            <div class="rag">
-              <div class="rag-card"><span class="rag-no">01<span class="rag-tag llm">LLM</span></span><b>Query routing</b><code>{mode, keywords}</code></div>
-              <div class="rag-card"><span class="rag-no">02<span class="rag-tag">LOCAL</span></span><b>Retrieval</b><code>후보 15건</code></div>
-              <div class="rag-card"><span class="rag-no">03<span class="rag-tag llm">LLM</span></span><b>Rerank</b><code>최대 6건</code></div>
-              <div class="rag-card"><span class="rag-no">04<span class="rag-tag llm">LLM</span></span><b>Generation</b><code>근거 공지 → 답변</code></div>
-            </div>
-            <figcaption class="rag-cap">단계마다 fallback을 뒀습니다. Query routing이 실패하면 질문 원문으로 검색하고, rerank가 실패하면 후보 상위 6건을 쓰고, 답변 생성이 실패하면 검색 결과 목록만 안내합니다.</figcaption>
-          </figure>
-
           <div class="more">
             <p class="more-head">주요 작업<span>눌러서 자세히 보기</span></p>
             <details class="item" id="nh-data">
@@ -496,6 +485,21 @@ figcaption{margin-top:.85rem;font-size:.85rem;color:var(--fg-3);max-width:52ch}
                   <dt>처리</dt><dd>URL, 첨부, 본문 글자, 이미지 해시 규칙을 먼저 적용해 후보 2,493쌍 중 66%를 처리하고 나머지만 LLM에 보냈습니다. 이미지는 주소 대신 해시값으로 비교해 같은 이미지 쌍을 448% 더 찾았고, 합친 본문에서 빠진 정보가 있으면 둘 다 남겼습니다.</dd>
                   <dt>결과</dt><dd>판정 방식 14개를 시험해 고른 방식으로 잘못 합친 비율 1.6%(186쌍 중 3쌍), 라벨과 일치 84%. 묶은 뒤 검색 상위 15건에 새 공지가 평균 3건 들어왔습니다.</dd>
                 </dl>
+              </div>
+            </details>
+            <details class="item" id="nh-rag">
+              <summary><span class="i-t">RAG 파이프라인</span><span class="i-r">질문 해석, 검색, 재정렬, 답변 생성 4단계와 단계별 fallback</span></summary>
+              <div class="i-b">
+                <figure class="rag-fig" style="margin-top:.4rem" aria-label="RAG 챗봇 처리 순서. 1 query routing(LLM), 2 retrieval로 후보 15건, 3 rerank(LLM)로 최대 6건, 4 generation(LLM).">
+                  <p class="rag-head"><span>입력: 질문 + 신분(선택)</span></p>
+                  <div class="rag">
+                    <div class="rag-card"><span class="rag-no">01<span class="rag-tag llm">LLM</span></span><b>Query routing</b><code>{mode, keywords}</code></div>
+                    <div class="rag-card"><span class="rag-no">02<span class="rag-tag">LOCAL</span></span><b>Retrieval</b><code>후보 15건</code></div>
+                    <div class="rag-card"><span class="rag-no">03<span class="rag-tag llm">LLM</span></span><b>Rerank</b><code>최대 6건</code></div>
+                    <div class="rag-card"><span class="rag-no">04<span class="rag-tag llm">LLM</span></span><b>Generation</b><code>근거 공지 → 답변</code></div>
+                  </div>
+                  <figcaption class="rag-cap">단계마다 fallback을 뒀습니다. Query routing이 실패하면 질문 원문으로 검색하고, rerank가 실패하면 후보 상위 6건을 쓰고, 답변 생성이 실패하면 검색 결과 목록만 안내합니다.</figcaption>
+                </figure>
               </div>
             </details>
             <details class="item" id="nh-realuser">
