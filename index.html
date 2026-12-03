@@ -178,7 +178,7 @@ h3{font-size:clamp(1.35rem,1.2rem + .8vw,1.8rem);font-weight:700;letter-spacing:
 .case-body>p{max-width:65ch}
 .case-body>p+p{margin-top:1.1rem}
 .case-lede{max-width:52ch}
-.ps{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.7rem 1.1rem;align-items:baseline;margin-top:.9rem;max-width:44rem}
+.ps{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.7rem 1.1rem;align-items:baseline;margin-top:1.75rem;max-width:44rem}
 .ps dt{font-size:.8rem;font-weight:700;color:var(--accent)}
 .ps dd{font-size:1.0625rem;color:var(--fg-2)}
 .ps b{color:var(--fg);font-weight:600}
@@ -446,9 +446,14 @@ figcaption{margin-top:.85rem;font-size:.85rem;color:var(--fg-3);max-width:52ch}
       <article class="case" id="notice-hub">
         <p class="meta"><span>2026.04 — Now</span><span class="on">Live</span><span>Next.js</span><span>FastAPI</span><span>SQLite</span><span>RAG</span></p>
         <h3>KAU Notice Hub</h3>
+        <figure class="shot-wide shot-hero" style="margin-top:1.5rem">
+          <img src="img/notice-hub-main.webp" width="1400" height="812" loading="lazy" decoding="async" alt="KAU Notice Hub 서비스 화면 — 왼쪽은 대상자, 중분류로 좁혀 보는 공지 탐색 목록(총 2,455건), 오른쪽은 진행 중인 공모전을 묻는 질문에 근거 공지를 바탕으로 답한 AI 챗봇 대화">
+          <figcaption>실제 서비스 화면 (공지 탐색, RAG 챗봇)</figcaption>
+        </figure>
         <dl class="ps">
           <dt>문제</dt><dd>학과, 부서별 사이트 약&nbsp;70곳에 매년 2,000건 넘는 공지가 흩어져 올라와, 장학금과 행사 공지를 놓치는 일이 잦았습니다.</dd>
           <dt>해결</dt><dd>공지를 한곳에 모아 검색하고 챗봇에 물어볼 수 있게 했습니다. 데이터를 <b>정제하고 라벨링한 뒤, 직접 만든 평가 세트로 재며</b> 키워드 검색 기반 RAG를 고쳤습니다.</dd>
+          <dt>역할</dt><dd>팀장으로 기획과 시스템 설계를 주도하고, 공지 수집, 백엔드, 웹, 검색과 RAG, 평가, 배포와 운영을 맡았습니다. 앱&nbsp;UI, 카카오 로그인, 북마크 API와 이름 마스킹은 팀원이 구현했습니다.</dd>
         </dl>
         <p class="case-links">
           <a class="ext" href="https://kau-notice-hub.app/" target="_blank" rel="noopener">서비스 열어보기</a>
@@ -456,19 +461,12 @@ figcaption{margin-top:.85rem;font-size:.85rem;color:var(--fg-3);max-width:52ch}
         </p>
 
         <div class="case-body">
-          <figure class="shot-wide shot-hero" style="margin-top:0">
-            <img src="img/notice-hub-main.webp" width="1400" height="812" loading="lazy" decoding="async" alt="KAU Notice Hub 서비스 화면 — 왼쪽은 대상자, 중분류로 좁혀 보는 공지 탐색 목록(총 2,455건), 오른쪽은 진행 중인 공모전을 묻는 질문에 근거 공지를 바탕으로 답한 AI 챗봇 대화">
-            <figcaption>실제 서비스 화면 (공지 탐색, RAG 챗봇)</figcaption>
-          </figure>
-
           <dl class="kmetrics">
             <div><dt>누적 방문자</dt><dd>2,000+</dd></div>
             <div><dt>검색 Hit@1 <span class="nb">(개선 전 61.1%)</span></dt><dd>93.7%</dd></div>
             <div><dt>수집 사이트</dt><dd>약 70</dd></div>
             <div><dt>3년치 공지</dt><dd>7,857</dd></div>
           </dl>
-
-          <p><span class="lead-in">역할</span>팀장으로 서비스 기획과 시스템 설계를 주도했습니다. 약 70개 사이트의 공지 수집, FastAPI 백엔드, Next.js 웹 프론트엔드, 검색과 RAG 파이프라인, 평가, 배포와 운영을 맡았습니다. 앱 UI, 카카오 로그인, 북마크 API와 이름 마스킹은 팀원이 구현했습니다.</p>
 
           <figure class="rag-fig" aria-label="RAG 챗봇 처리 순서. 1 query routing(LLM), 2 retrieval로 후보 15건, 3 rerank(LLM)로 최대 6건, 4 generation(LLM).">
             <p class="rag-head">RAG 챗봇 처리 순서<span>입력: 질문 + 신분(선택)</span></p>
