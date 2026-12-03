@@ -298,9 +298,9 @@ figcaption{margin-top:.85rem;font-size:.9rem;color:var(--fg-3);max-width:52ch}
 .case-links{margin-top:.75rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.92rem}
 .case-links a{color:var(--accent);font-weight:600}
 /* 링크만 모인 줄은 화살표 대신 밑줄로 표시 */
-.case-links .ext::after,.hero-links .ext::after{content:none}
+.case-links .ext::after,.hero-links .ext::after,.foot-links .ext::after{content:none}
 .row-links a{color:var(--accent);font-weight:600}
-.case-links a,.hero-links a,.row-links a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+.case-links a,.hero-links a,.row-links a,.foot-links a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
 
 /* archive rows */
 .archive{margin-top:clamp(2.5rem,2rem + 2vw,3.5rem)}
@@ -321,7 +321,7 @@ figcaption{margin-top:.85rem;font-size:.9rem;color:var(--fg-3);max-width:52ch}
 
 /* about */
 .about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem clamp(3rem,6vw,6rem)}
-.about-col h3,.stack-wrap h3{font-size:1.05rem;margin-bottom:1.25rem}
+.about-col h3,.stack-wrap h3{font-size:1.4rem;margin-bottom:1rem}
 .lang{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin-top:.25rem}
 .lang>div{padding-top:.9rem;border-top:1px solid var(--border)}
 .lang-k{font-size:.9rem;font-weight:700;color:var(--fg-3)}
