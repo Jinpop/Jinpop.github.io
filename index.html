@@ -304,8 +304,11 @@ figcaption{margin-top:.85rem;font-size:.9rem;color:var(--fg-3);max-width:52ch}
 .kmetrics dd{font-variant-numeric:tabular-nums;font-size:1.6rem;font-weight:800;letter-spacing:-0.02em;order:-1}
 .kmetrics dt{font-size:.92rem;color:var(--fg-2);margin-top:.2rem}
 
-.case-links{margin-top:1.75rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.92rem}
+.case-links{margin-top:.75rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.92rem}
 .case-links a{color:var(--accent);font-weight:600}
+/* 링크만 모인 줄은 화살표 대신 밑줄로 표시 */
+.case-links .ext::after,.hero-links .ext::after{content:none}
+.case-links a,.hero-links a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
 
 /* archive rows */
 .archive{margin-top:clamp(2.5rem,2rem + 2vw,3.5rem)}
@@ -463,7 +466,7 @@ figcaption{margin-top:.85rem;font-size:.9rem;color:var(--fg-3);max-width:52ch}
           <a class="ext" href="https://kau-notice-hub.app/" target="_blank" rel="noopener">서비스 열어보기</a>
           <a class="ext" href="https://github.com/KAU-HUB-Official" target="_blank" rel="noopener">GitHub</a>
         </p>
-        <figure class="shot-wide shot-hero" style="margin-top:1.5rem">
+        <figure class="shot-wide shot-hero" style="margin-top:1.1rem">
           <img src="img/notice-hub-main.webp" width="1400" height="812" loading="lazy" decoding="async" alt="KAU Notice Hub 서비스 화면 — 왼쪽은 대상자, 중분류로 좁혀 보는 공지 탐색 목록(총 2,455건), 오른쪽은 진행 중인 공모전을 묻는 질문에 근거 공지를 바탕으로 답한 AI 챗봇 대화">
         </figure>
         <dl class="ps">
