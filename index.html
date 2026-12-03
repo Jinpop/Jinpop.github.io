@@ -167,10 +167,13 @@ h3{font-size:clamp(1.35rem,1.2rem + .8vw,1.8rem);font-weight:700;letter-spacing:
 .case{padding-block:clamp(2.5rem,2rem + 2.5vw,4rem)}
 .shell > .case:first-of-type{padding-top:0}
 .case + .case{border-top:1px solid var(--border-soft)}
-.meta{font-size:1rem;line-height:1.5;font-variant-numeric:tabular-nums;color:var(--fg-2);display:flex;flex-wrap:wrap;gap:.35rem 0}
+.meta{font-size:1rem;line-height:1.5;font-variant-numeric:tabular-nums;color:var(--fg-2);display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 0}
 .meta .on{color:var(--accent);font-weight:600}
 .meta .role{color:var(--fg);font-weight:600}
-.meta span:not(:last-child)::after{content:"/";margin-inline:.6em;font-weight:400;color:var(--fg-3)}
+.meta>span:not(:last-child):not(:has(+.tags))::after{content:"/";margin-inline:.6em;font-weight:400;color:var(--fg-3)}
+.meta>span:has(+.tags){margin-right:1rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.tags i{padding:.1rem .55rem;border:1px solid var(--border);border-radius:4px;font-style:normal;font-size:.9rem;color:var(--fg)}
 .case h3{margin-top:.9rem}
 .case-lede{margin-top:.6rem;font-size:1.125rem;color:var(--fg-2);max-width:40rem}
 .case-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem clamp(2rem,5vw,5rem);align-items:start}
@@ -449,7 +452,7 @@ figcaption{margin-top:.85rem;font-size:.9rem;color:var(--fg-3);max-width:52ch}
 
       <!-- KAU Notice Hub -->
       <article class="case" id="notice-hub">
-        <p class="meta"><span>2026.04 — Now</span><span class="on">Live</span><span>Next.js</span><span>FastAPI</span><span>SQLite</span><span>RAG</span></p>
+        <p class="meta"><span>2026.04 — Now</span><span class="on">Live</span><span class="tags"><i>Next.js</i><i>FastAPI</i><i>SQLite</i><i>RAG</i></span></p>
         <h3>KAU Notice Hub</h3>
         <p class="case-lede">교내 공지를 한곳에 모아 보여 주고, 챗봇이 질문에 답하는 서비스입니다.</p>
         <figure class="shot-wide shot-hero" style="margin-top:1.5rem">
@@ -582,7 +585,7 @@ figcaption{margin-top:.85rem;font-size:.9rem;color:var(--fg-3);max-width:52ch}
 
       <!-- Notice Hub 논문 -->
       <article class="case">
-        <p class="meta"><span>2026.09 — Now</span><span class="on">In progress</span><span class="role">Lead</span><span>RAG</span><span>Temporal retrieval</span></p>
+        <p class="meta"><span>2026.09 — Now</span><span class="on">In progress</span><span class="role">Lead</span><span class="tags"><i>RAG</i><i>Temporal retrieval</i></span></p>
         <h3>최신 공지가 정답이 아닐 때 — 반복 게시 공지의 대상별 미게시 판단</h3>
         <p class="case-lede">KAU Notice&nbsp;Hub 운영 중 본 검색 실패에서 출발한 논문 작업으로, 문제 정의부터 <b>3년치 공지 라벨링과 평가 데이터셋 구축</b>까지 직접 진행했습니다.</p>
         <div class="case-body">
@@ -606,7 +609,7 @@ figcaption{margin-top:.85rem;font-size:.9rem;color:var(--fg-3);max-width:52ch}
 
       <!-- exoDRO -->
       <article class="case" id="exodro">
-        <p class="meta"><span>2026.09</span><span class="on">ICLR 2027 Submitted</span><span class="role">Equal contribution, 8 authors</span><span>STIL Lab</span><span>DRO</span></p>
+        <p class="meta"><span>2026.09</span><span class="on">ICLR 2027 Submitted</span><span class="role">Equal contribution, 8 authors</span><span>STIL Lab</span><span class="tags"><i>DRO</i></span></p>
         <h3>exoDRO — 인과 구조를 지키는 분포 강건 최적화</h3>
         <p class="case-lede">데이터 분포가 바뀌어도 성능이 덜 떨어지는 학습 방법을 제안한 논문입니다. 데이터 검증, 제안 방법 실험, 실험 환경 구성을 맡았습니다.</p>
         <p class="case-links">
@@ -639,7 +642,7 @@ figcaption{margin-top:.85rem;font-size:.9rem;color:var(--fg-3);max-width:52ch}
       <div class="sec-head"><h2>AI &amp; Competitions</h2></div>
 
       <article class="case" id="aimers9">
-        <p class="meta"><span>2026.08</span><span class="role">Team of 3</span><span class="role">Lead</span><span>Brier Skill Score</span><span>KBO TrackMan</span></p>
+        <p class="meta"><span>2026.08</span><span class="role">Team of 3</span><span class="role">Lead</span><span class="tags"><i>Brier Skill Score</i><i>KBO TrackMan</i></span></p>
         <h3>LG Aimers 9기 — 야구 투구 제구 성공 확률 예측</h3>
         <p class="case-lede">투구 데이터 <span class="nb">약&nbsp;137만 행으로</span> 공이 의도한 코스로 갈 확률을 예측했습니다.</p>
         <p class="case-links">
@@ -689,7 +692,7 @@ figcaption{margin-top:.85rem;font-size:.9rem;color:var(--fg-3);max-width:52ch}
       </article>
 
       <article class="case">
-        <p class="meta"><span>2026.07</span><span class="role">Solo</span><span>Macro-F1</span><span>Multi-agent</span></p>
+        <p class="meta"><span>2026.07</span><span class="role">Solo</span><span class="tags"><i>Macro-F1</i><i>Multi-agent</i></span></p>
         <h3>Dacon — AI 코딩 에이전트 행동 예측</h3>
         <p class="case-lede">에이전트의 작업 로그를 보고 다음 행동을 14가지 중에서 예측했습니다.</p>
         <p class="case-links">
