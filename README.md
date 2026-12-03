@@ -1,7 +1,5 @@
 # jinpop.github.io
 
-박성진 포트폴리오 — https://jinpop.github.io
-
 프레임워크 없이 시맨틱 HTML + 단일 CSS로 만든 정적 페이지입니다.
 
 ## 구조
