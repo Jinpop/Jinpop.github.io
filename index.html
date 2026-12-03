@@ -262,27 +262,6 @@ figure{margin:0}
 .shot-url img{width:100%;height:auto;display:block;border:1px solid var(--border);border-radius:8px}
 figcaption{margin-top:.85rem;font-size:.85rem;color:var(--fg-3);max-width:52ch}
 
-/* trajectory — dot on track */
-.traj{margin:0 0 clamp(2.5rem,2rem + 2vw,3.5rem);max-width:46rem}
-.traj-rows{list-style:none;display:grid;row-gap:1.1rem}
-.traj-row,.traj-axis{display:grid;grid-template-columns:13rem 1fr;column-gap:1.25rem;align-items:center}
-.traj-name{font-size:.92rem;font-weight:600;line-height:1.35}
-.traj-sep{display:none}
-.traj-sub{display:block}
-.traj-when{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;color:var(--fg-3);font-weight:400;margin-top:.15rem}
-.traj-track{position:relative;height:28px}
-.traj-track::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--border)}
-.traj-track::after{content:"";position:absolute;inset:6px 0;pointer-events:none;background:
-  linear-gradient(var(--border-soft),var(--border-soft)) 25% 0/1px 100% no-repeat,
-  linear-gradient(var(--border-soft),var(--border-soft)) 50% 0/1px 100% no-repeat,
-  linear-gradient(var(--border-soft),var(--border-soft)) 75% 0/1px 100% no-repeat}
-.traj-dot{position:absolute;right:calc(var(--p) * 1%);top:50%;width:10px;height:10px;margin:-5px -5px 0 0;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--bg);z-index:1}
-.traj-dot::after{content:"";position:absolute;inset:-9px}
-.traj-val{position:absolute;right:calc(var(--p) * 1% + 12px);top:50%;transform:translateY(-50%);font-size:.85rem;font-weight:700;white-space:nowrap}
-.traj-axis{margin-top:.4rem}
-.traj-axis > span:last-child{display:flex;justify-content:space-between}
-.traj-axis > span:last-child > span{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;color:var(--fg-3)}
-.traj figcaption{margin-top:.9rem}
 
 /* comparison columns — vertical bars above the case body */
 .cmp-strip{margin:2rem 0 0}
@@ -393,15 +372,12 @@ figcaption{margin-top:.85rem;font-size:.85rem;color:var(--fg-3);max-width:52ch}
 }
 @media (max-width:640px){
   body{font-size:1rem}
-  .traj-row,.traj-axis{grid-template-columns:1fr;row-gap:.3rem}
-  .traj-sep,.traj-sub{display:inline}
   .cmp-set{gap:1.6rem;width:auto}
   .cmp{flex:1 0 100%;--trk:108px;--colw:1fr}
   .cmp + .cmp{border-left:0;padding-left:0;border-top:1px solid var(--border-soft);padding-top:1.3rem}
   .cmp-cols{grid-auto-columns:minmax(0,1fr);column-gap:clamp(.5rem,3vw,1rem);width:auto}
   .cmp-lab{font-size:.72rem}
   .cmp-val{font-size:.74rem}
-  .traj-axis > span:first-child{display:none}
   .shots{overflow-x:auto;padding-bottom:.75rem}
   .shots img{flex:0 0 60%}
   .brand{display:none}
@@ -644,16 +620,6 @@ figcaption{margin-top:.85rem;font-size:.85rem;color:var(--fg-3);max-width:52ch}
     <div class="shell">
       <div class="sec-head"><h2>AI &amp; Competitions</h2></div>
 
-      <figure class="traj" aria-label="2026년 참가한 AI 대회 세 곳의 순위 백분위. LG Aimers 9기 상위 약 4.5%, Dacon 에이전트 행동 예측 269팀 중 59위(상위 약 22%), LG Aimers 8기 상위 약 30%.">
-        <ol class="traj-rows">
-          <li class="traj-row"><span class="traj-name">LG Aimers 9기<span class="traj-sep">, </span><span class="traj-sub">야구 투구 제구 예측</span><span class="traj-when">2026.08</span></span><span class="traj-track"><span class="traj-dot" style="--p:4.51" title="1,087팀 중 49위"></span><span class="traj-val" style="--p:4.51">상위 약 4.5%</span></span></li>
-          <li class="traj-row"><span class="traj-name">Dacon<span class="traj-sep">, </span><span class="traj-sub">AI 코딩 에이전트 행동 예측</span><span class="traj-when">2026.07</span></span><span class="traj-track"><span class="traj-dot" style="--p:21.9" title="269팀 중 59위 (개인 참가)"></span><span class="traj-val" style="--p:21.9">상위 약 22%</span></span></li>
-          <li class="traj-row"><span class="traj-name">LG Aimers 8기<span class="traj-sep">, </span><span class="traj-sub">LLM Quantization 해커톤</span><span class="traj-when">2026.01 — 02</span></span><span class="traj-track"><span class="traj-dot" style="--p:29.5" title="628팀 중 185위"></span><span class="traj-val" style="--p:29.5">상위 약 30%</span></span></li>
-        </ol>
-        <div class="traj-axis"><span></span><span><span>100%</span><span>75</span><span>50</span><span>25</span><span>1위</span></span></div>
-        <figcaption>2026년 참가한 AI 대회 세 곳의 순위 백분위입니다. 오른쪽일수록 상위, 위가 최신입니다.</figcaption>
-      </figure>
-
       <article class="case" id="aimers9">
         <p class="meta"><span>2026.08</span><span class="role">Team of 3</span><span class="role">Lead</span><span>Brier Skill Score</span><span>KBO TrackMan</span></p>
         <h3>LG Aimers 9기 — 야구 투구 제구 성공 확률 예측</h3>
@@ -713,12 +679,13 @@ figcaption{margin-top:.85rem;font-size:.85rem;color:var(--fg-3);max-width:52ch}
           <a class="ext" href="https://github.com/Jinpop/ai-agent-action-prediction-hackathon" target="_blank" rel="noopener">GitHub</a>
           <a class="ext" href="https://dacon.io/competitions/official/236694/leaderboard" target="_blank" rel="noopener">리더보드</a>
         </p>
-      <figure class="cmp-strip" aria-label="Dacon 에이전트 행동 예측 리더보드 비교. Macro-F1은 베이스라인 0.43, 나 0.7867, 1위 0.7988.">
+      <figure class="cmp-strip" aria-label="Dacon 에이전트 행동 예측 리더보드 비교. Macro-F1은 베이스라인 0.43, 전체 평균 0.7291, 나 0.7867, 1위 0.7988.">
         <div class="cmp-set">
-        <div class="cmp" style="--n:3">
+        <div class="cmp" style="--n:4">
         <p class="cmp-title">Macro-F1</p>
         <ul class="cmp-cols">
         <li class="cmp-col" style="--v:53.8" title="초기 베이스라인 약 0.43"><span class="cmp-track"><span class="cmp-val">0.43</span><span class="cmp-fill"></span></span><span class="cmp-lab">베이스라인</span></li>
+        <li class="cmp-col" style="--v:91.3" title="최종 리더보드 269팀 평균"><span class="cmp-track"><span class="cmp-val">0.7291</span><span class="cmp-fill"></span></span><span class="cmp-lab">전체 평균</span></li>
         <li class="cmp-col me" style="--v:98.5" title="59위 / 269팀"><span class="cmp-track"><span class="cmp-val">0.7867</span><span class="cmp-fill"></span></span><span class="cmp-lab">나</span></li>
         <li class="cmp-col" style="--v:100" title="최종 1위"><span class="cmp-track"><span class="cmp-val">0.7988</span><span class="cmp-fill"></span></span><span class="cmp-lab">1위</span></li>
         </ul></div>
