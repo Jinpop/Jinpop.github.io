@@ -126,6 +126,8 @@ li:target,p:target,tr:target,article:target>h3,details:target>summary{animation:
 /* ── hero ───────────────────────────────────────────── */
 .hero{padding-block:clamp(3rem,2.25rem + 3.5vw,5.5rem) clamp(4rem,3rem + 5vw,7rem)}
 .eyebrow{font-family:var(--mono);font-size:.84rem;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+.hero .eyebrow{font-size:1.2rem;letter-spacing:.05em}
+.eyebrow .who{display:none}
 h1{
   margin-top:1.25rem;
   font-size:clamp(1.85rem,0.9rem + 5.2vw,4.6rem);
@@ -393,6 +395,8 @@ figcaption{margin-top:.85rem;font-size:.9rem;color:var(--fg-3);max-width:52ch}
   .shots{overflow-x:auto;padding-bottom:.75rem}
   .shots img{flex:0 0 60%}
   .brand{display:none}
+  .eyebrow .who{display:block}
+  .hero .eyebrow{font-size:1.05rem}
   .head-in{gap:.75rem}
   .site-head nav{margin-left:0;flex:1;gap:.9rem}
   .site-head nav a{font-size:.85rem}
@@ -427,7 +431,7 @@ figcaption{margin-top:.85rem;font-size:.9rem;color:var(--fg-3);max-width:52ch}
 
   <!-- ── hero ── -->
   <section class="hero shell" id="top" aria-label="소개">
-    <p class="eyebrow">Park Sungjin — <span class="nb">AI Application Engineer</span></p>
+    <p class="eyebrow"><span class="who">Park Sungjin</span>AI Application Engineer</p>
     <h1><span class="nb">AI 서비스를</span><br><span class="nb">직접 만들고 <span class="ul">운영합니다</span></span></h1>
     <div class="lede">
       <p>LLM을 활용한 서비스를 개발하고, <b>사용자 로그를 <span class="nb">분석해 개선</span></b>해 왔습니다.</p>
