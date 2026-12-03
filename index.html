@@ -238,11 +238,21 @@ h3{font-size:clamp(1.35rem,1.2rem + .8vw,1.8rem);font-weight:700;letter-spacing:
 .facts dt{font-size:.78rem;font-weight:700;line-height:1.96;color:var(--accent)}
 .facts dd{font-size:.9rem;line-height:1.7;color:var(--fg-2)}
 @media (max-width:640px){.facts{grid-template-columns:1fr;gap:0}.facts dd+dt{margin-top:.6rem}}
+.gains{list-style:none}
+.gains li{display:grid;grid-template-columns:minmax(0,1fr) 14.5rem;gap:.7rem 2.25rem;padding:1.05rem 0;border-bottom:1px solid var(--border-soft)}
+.gains li:first-child{padding-top:.5rem}
+.gains span{display:block}
+.st-t{font-size:.95rem;font-weight:700;color:var(--fg)}
+.st-d{margin-top:.15rem;font-size:.88rem;line-height:1.65}
+.st-m{font-size:.78rem;color:var(--fg-3)}
+.st-v{font-size:1.02rem;font-weight:600;font-variant-numeric:tabular-nums;color:var(--fg-3)}
+.st-v i{font-style:normal;font-weight:400}
+.st-v b{font-size:1.3rem;font-weight:700;letter-spacing:-.02em;color:var(--accent)}
+.st-b{--was:color-mix(in oklab,var(--fg) 34%,transparent);height:.5rem;margin-top:.35rem;border-radius:2px;background:linear-gradient(90deg,var(--was) calc(var(--a)*1%),var(--accent) 0 calc(var(--b)*1%),var(--border-soft) 0)}
+.st-b.down{background:linear-gradient(90deg,var(--accent) 2px,var(--was) 0 calc(var(--a)*1%),var(--border-soft) 0)}
+.i-b .st-n{margin-top:.9rem;font-size:.82rem;color:var(--fg-3)}
+@media (max-width:640px){.gains li{grid-template-columns:1fr}}
 .i-b .ref{font-size:.85rem;color:var(--accent);white-space:nowrap;margin-left:.35em}
-.steps{padding-left:1.15rem}
-.steps li{padding:.3rem 0}
-.steps b{color:var(--fg);font-weight:600;margin-right:.2em}
-.steps i{font-style:normal;color:var(--fg-3);font-size:.88rem;white-space:nowrap}
 .row-more{margin-top:.25rem}
 .row-more>summary{display:inline-block;cursor:pointer;color:var(--accent);font-size:.84rem;font-weight:600;list-style:none}
 .row-more>summary::-webkit-details-marker{display:none}
@@ -504,7 +514,28 @@ figcaption{margin-top:.85rem;font-size:.85rem;color:var(--fg-3);max-width:52ch}
             </details>
             <details class="item" id="nh-realuser">
               <summary><span class="i-t">검색 품질 개선</span><span class="i-r">Hit@1 61.1% → 93.7% (생성 510 + 사용자 기반 156문항)</span></summary>
-              <div class="i-b"><p><span class="lead-in">신분별 공지 필터</span> 공지마다 대상 라벨을 붙여, 사용자가 고른 신분의 공지만 근거로 쓰게 했습니다.</p><p id="nh-rerank"><span class="lead-in">rerank 개선</span> 정렬 로직이 없어 1위가 검색 순서 그대로였던 rerank를, 대상 라벨을 보고 관련도 순으로 고르게 프롬프트와 모델을 바꿨습니다.</p><p><span class="lead-in">동의어 사전과 키워드 추출</span> 검색 실패 대부분이 '졸업식'과 '학위수여식'처럼 표현이 달라 후보에 들지 못한 경우여서, 동의어 사전(28묶음)을 구축하고 키워드 추출 프롬프트와 모델을 바꿨습니다.</p><p><span class="lead-in">미게시 답변 보류</span>수강신청 공지가 올라오기 전에도 "수강신청 언제예요?"라는 질문이 들어와, 지난 일정을 올해 것처럼 답할 위험이 있었습니다. 이번 회차 공지가 없으면 답을 보류하게 해, 개선할 때 보지 않은 미게시 질문 300문항에서 지난 공지로 답한 비율을 17.7%에서 0.3%로 줄였습니다.</p><p><a class="ref ext" href="https://qktjwl123.tistory.com/180" target="_blank" rel="noopener">글: RAG 고찰</a><a class="ref ext" href="https://qktjwl123.tistory.com/181" target="_blank" rel="noopener">글: RAG 평가 도입</a></p></div>
+              <div class="i-b">
+                <ol class="gains">
+                  <li>
+                    <div><b class="st-t">키워드 추출과 동의어 사전</b><span class="st-d">'졸업식'과 '학위수여식'처럼 표현이 달라 못 찾던 공지를 찾도록, 동의어 사전(28묶음)을 구축하고 키워드 추출 프롬프트와 모델을 바꿨습니다.</span></div>
+                    <div><span class="st-m">Recall@15</span><span class="st-v">87.7% <i>→</i> <b>94.1%</b></span><span class="st-b" style="--a:87.7;--b:94.1" aria-hidden="true"></span></div>
+                  </li>
+                  <li>
+                    <div><b class="st-t">신분별 공지 필터</b><span class="st-d">공지마다 대상 라벨을 붙여, 사용자가 고른 신분의 공지만 근거로 쓰게 했습니다.</span></div>
+                    <div><span class="st-m">Recall@5</span><span class="st-v">73.0% <i>→</i> <b>88.3%</b></span><span class="st-b" style="--a:73.0;--b:88.3" aria-hidden="true"></span></div>
+                  </li>
+                  <li>
+                    <div><b class="st-t">rerank 개선</b><span class="st-d">검색 순서를 그대로 따르던 rerank를, 대상 라벨을 보고 관련도 순으로 고르게 프롬프트와 모델을 바꿨습니다.</span></div>
+                    <div><span class="st-m">Hit@1</span><span class="st-v">61.1% <i>→</i> <b>93.7%</b></span><span class="st-b" style="--a:61.1;--b:93.7" aria-hidden="true"></span></div>
+                  </li>
+                  <li>
+                    <div><b class="st-t">미게시 답변 보류</b><span class="st-d">이번 회차 공지가 아직 없으면, 지난 일정을 올해 것처럼 답하지 않고 답을 보류하게 했습니다.</span></div>
+                    <div><span class="st-m">지난 일정으로 답한 비율</span><span class="st-v">5.7% <i>→</i> <b>0.3%</b></span><span class="st-b down" style="--a:5.7;--b:0.3" aria-hidden="true"></span></div>
+                  </li>
+                </ol>
+                <p class="st-n">처음 배포한 버전과 비교해, 위에서부터 차례로 더하며 쟀습니다. 평가 질문 666문항, 미게시 질문 300문항 기준입니다.</p>
+                <p><a class="ref ext" href="https://qktjwl123.tistory.com/180" target="_blank" rel="noopener">글: RAG 고찰</a><a class="ref ext" href="https://qktjwl123.tistory.com/181" target="_blank" rel="noopener">글: RAG 평가 도입</a></p>
+              </div>
             </details>
             <details class="item" id="nh-defense">
               <summary><span class="i-t">운영 중 찾은 결함 및 방어</span><span class="i-r">메모리 부족 해결, 요청 크기·비용·접근 경로 제한, 검색 결함 4건 수정</span></summary>
