@@ -715,29 +715,20 @@ figcaption{margin-top:.85rem;font-size:.85rem;color:var(--fg-3);max-width:52ch}
           </div>
         </div>
       </article>
-
-      <article class="case">
-        <p class="meta"><span>2026.01 — 02</span><span class="role">Team of 4</span><span class="role">Lead</span><span>GPTQ W4A16</span></p>
-        <h3>LG Aimers 8기 — LLM&nbsp;Quantization 해커톤</h3>
-        <p class="case-lede">EXAONE-4.0-1.2B를 4bit로 양자화해 성능과 속도를 겨루는 대회입니다. 직접 4인 팀을 모아 리드했고, <span class="nb">1,535명, 628팀</span> 중 <span class="nb">상위&nbsp;약&nbsp;30%로</span> 마쳤습니다.</p>
-        <p class="case-links">
-          <a class="ext" href="https://github.com/Jinpop/LGAimer-8th-LLM-Quantization" target="_blank" rel="noopener">GitHub</a>
-          <a class="ext" href="https://dacon.io/competitions/official/236673/leaderboard" target="_blank" rel="noopener">리더보드</a>
-        </p>
-        <div class="case-body">
-          <p><span class="lead-in">역할</span>경량화 기법을 나눠 팀원들은 프루닝과 디스틸레이션을, 저는 양자화를 맡았습니다.</p>
-
-          <div class="more">
-            <p class="more-head">접근<span>눌러서 자세히 보기</span></p>
-            <details class="item">
-              <summary><span class="i-t">양자화 접근과 측정 신뢰성</span><span class="i-r">같은 baseline 재제출 0.49 → 0.61, 구성 간 차이를 믿을 수 없음</span></summary>
-              <div class="i-b"><p>점수가 <code>성능 50% + 속도 50%</code>라 "어디까지 줄여도 성능이 버티는가"를 찾는 문제였습니다. GPTQ(llmcompressor)로 W4A16 양자화를 적용하고 캘리브레이션 데이터 구성을 바꿔 비교했습니다.</p><p>한국어 지식 강화 구성은 0.59, baseline은 0.49가 나왔지만, 같은 baseline 제출물을 다시 내자 0.61이 나와 구성 간 차이를 그대로 믿을 수 없었습니다. 모델을 고치기 전에 측정 자체를 믿을 수 있는지 먼저 따져야 한다는 것을 이 대회에서 처음 겪었습니다.</p></div>
-            </details>
-          </div>
-        </div>
-      </article>
     </div>
   </section>
+
+  <section class="sec" id="other-ai">
+    <div class="shell">
+      <div class="sec-head"><h2>Other Competitions</h2></div>
+      <div class="archive" style="margin-top:0">
+        <ul class="rows">
+          <li id="aimers8"><span class="row"><span class="y">2026</span><a class="t ext" href="https://github.com/Jinpop/LGAimer-8th-LLM-Quantization" target="_blank" rel="noopener">LG Aimers 8기</a><span class="d">EXAONE-4.0-1.2B를 4bit로 양자화해 성능과 속도를 겨루는 LLM&nbsp;Quantization 해커톤입니다. 직접 4인 팀을 모아 리드했고, <span class="nb">1,535명, 628팀</span> 중 <b class="nb">상위&nbsp;약&nbsp;30%</b>로 마쳤습니다. <a class="lk ext nb" href="https://dacon.io/competitions/official/236673/leaderboard" target="_blank" rel="noopener">리더보드</a><details class="row-more"><summary>자세히</summary><p>팀원들은 프루닝과 디스틸레이션을, 저는 양자화를 맡아 <b>GPTQ(llmcompressor)</b>로 W4A16 양자화를 적용하고 캘리브레이션 데이터 구성을 바꿔 비교했습니다. 한국어 지식 강화 구성은 0.59, baseline은 0.49가 나왔지만, 같은 baseline 제출물을 다시 내자 0.61이 나와 구성 간 차이를 그대로 믿을 수 없었습니다. 모델을 고치기 전에 측정 자체를 믿을 수 있는지 먼저 따져야 한다는 것을 이 대회에서 처음 겪었습니다.</p></details></span></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <!-- ── 04 about ── -->
   <section class="sec" id="about">
     <div class="shell">
