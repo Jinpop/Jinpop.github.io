@@ -140,13 +140,12 @@ h1 .ul{
 .nb{white-space:nowrap}
 @media (max-width:760px){.br-wide{display:none}}
 
-.stats{margin-top:clamp(2.5rem,2rem + 3vw,4.5rem);list-style:none;display:grid;grid-template-columns:repeat(3,auto);justify-content:start;column-gap:clamp(1.5rem,4vw,3.5rem);row-gap:1.75rem}
+.stats{margin-top:clamp(2.5rem,2rem + 3vw,4.5rem);list-style:none;display:grid;grid-template-columns:repeat(2,auto);justify-content:start;column-gap:clamp(1.5rem,4vw,3.5rem);row-gap:1.75rem}
 .stats .num{
   display:block;font-variant-numeric:tabular-nums;white-space:nowrap;
   font-size:clamp(1.9rem,1.5rem + 1.8vw,2.7rem);font-weight:800;letter-spacing:-0.03em;line-height:1.1;
 }
 .stats .num em{font-style:normal;color:var(--accent)}
-.stats .num .arr{margin:0 .06em;font-weight:500;color:var(--fg-3)}
 .stats a.stat{display:block;color:inherit;border-radius:4px}
 .stats a.stat .lab::after{content:" \2193";color:var(--accent)}
 .stats a.stat:hover .num{opacity:.8}
@@ -374,7 +373,6 @@ figcaption{margin-top:.85rem;font-size:.9rem;color:var(--fg-3);max-width:52ch}
 }
 
 /* ── responsive ─────────────────────────────────────── */
-@media (max-width:760px){.stats{grid-template-columns:repeat(2,auto)}}
 @media (max-width:640px){.stats .num{font-size:6.2vw}}
 @media (max-width:860px){
   .about-grid{grid-template-columns:1fr}
@@ -434,7 +432,6 @@ figcaption{margin-top:.85rem;font-size:.9rem;color:var(--fg-3);max-width:52ch}
     </div>
     <ul class="stats" role="list">
       <li><a class="stat" href="#notice-hub"><b class="num"><em>2,000+</em></b><span class="lab">교내 공지 서비스 방문자</span></a></li>
-      <li><a class="stat" href="#notice-hub"><b class="num">61.1<span class="arr">→</span><em>93.7%</em></b><span class="lab">RAG 검색 정확도</span></a></li>
       <li><a class="stat" href="#aimers9"><b class="num">상위 <em>약 4.5%</em></b><span class="lab">LG Aimers 9기 예선</span></a></li>
     </ul>
     <p class="hero-links">
