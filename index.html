@@ -329,10 +329,13 @@ figcaption{margin-top:.85rem;font-size:.9rem;color:var(--fg-3);max-width:52ch}
 .lang-m{margin-top:.15rem;font-size:.9rem;color:var(--fg-3)}
 .lang-m .mono,.lang-m.mono{font-family:inherit;font-variant-numeric:tabular-nums}
 .stack-wrap{margin-top:4.5rem}
-.stack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.25rem clamp(1.5rem,3vw,3rem)}
-.stack>div{padding-top:.9rem;border-top:1px solid var(--border)}
-.stack dt{margin-bottom:.4rem;font-size:.9rem;font-weight:700;color:var(--accent)}
-.stack dd{padding-left:.9em;text-indent:-.9em;font-size:.93rem;line-height:1.8;color:var(--fg)}
+.stack{border-top:1px solid var(--border)}
+.stack>div{display:grid;grid-template-columns:9rem 1fr;gap:1rem;padding-block:.7rem;border-bottom:1px solid var(--border-soft)}
+.stack dt{font-size:.93rem;font-weight:700;color:var(--accent)}
+.stack dd{font-size:.93rem;line-height:1.7;color:var(--fg)}
+.stack .sub{margin-right:.45em;color:var(--fg-2)}
+.stack .sub2{margin-left:1.4em}
+@media (max-width:640px){.stack>div{grid-template-columns:1fr;gap:.15rem}}
 .stack-wrap .aw-more{margin-top:1.5rem}
 .plain{list-style:none;border-top:1px solid var(--border-soft)}
 .plain li{padding:.95rem 0;border-bottom:1px solid var(--border-soft);font-size:.95rem;color:var(--fg-2)}
@@ -810,17 +813,16 @@ figcaption{margin-top:.85rem;font-size:.9rem;color:var(--fg-3);max-width:52ch}
       <div class="stack-wrap">
         <h3>Technical Skills</h3>
         <dl class="stack">
-          <div><dt>언어</dt><dd>Python</dd><dd>TypeScript</dd><dd>C++</dd></div>
-          <div><dt>ML, LLM</dt><dd>PyTorch</dd><dd>CatBoost</dd><dd>Hugging Face Transformers</dd><dd>OpenAI API</dd></div>
-          <div><dt>AI 시스템</dt><dd>키워드 검색 기반 RAG</dd><dd>RAGAS</dd><dd>human evaluation</dd><dd>멀티 에이전트 실험 운영</dd></div>
-          <div><dt>Backend, Infra</dt><dd>FastAPI</dd><dd>SQLite</dd><dd>Docker</dd><dd>AWS Lightsail</dd><dd>Vercel</dd><dd>pytest</dd><dd>GitHub Actions</dd></div>
-          <div><dt>Frontend</dt><dd>Next.js</dd><dd>React</dd></div>
-          <div><dt>협업, 도구</dt><dd>Git/GitHub</dd><dd>Figma</dd><dd>Notion</dd><dd>Jira</dd><dd>Slack</dd><dd>Claude Code</dd><dd>Codex</dd></div>
+          <div><dt>언어</dt><dd><span class="sub">개발</span>Python, TypeScript<span class="sub sub2">알고리즘</span>C++</dd></div>
+          <div><dt>ML, LLM</dt><dd>PyTorch, CatBoost, Hugging Face Transformers, OpenAI API</dd></div>
+          <div><dt>AI 시스템</dt><dd>키워드 검색 기반 RAG, RAGAS, human evaluation, 멀티 에이전트 실험 운영</dd></div>
+          <div><dt>Backend, Infra</dt><dd>FastAPI, SQLite, Docker, AWS Lightsail, Vercel, pytest, GitHub Actions</dd></div>
+          <div><dt>Frontend</dt><dd>Next.js, React</dd></div>
+          <div><dt>협업, 도구</dt><dd>Git/GitHub, Figma, Notion, Jira, Slack, Claude Code, Codex</dd></div>
         </dl>
         <details class="row-more aw-more">
           <summary>기술별 사용처</summary>
           <ul class="use-list">
-            <li><b>언어</b> 제품은 Python과 TypeScript, 알고리즘 대회는 C++</li>
             <li><b>ML, LLM</b> exoDRO, LG Aimers 9기, Dacon, KAU Notice&nbsp;Hub</li>
             <li><b>AI 시스템</b> KAU Notice&nbsp;Hub, Dacon</li>
             <li><b>Backend, Infra</b> KAU Notice&nbsp;Hub</li>
