@@ -150,6 +150,9 @@ h1 .ul{
 /* ── sections ───────────────────────────────────────── */
 .sec{padding-block:clamp(4rem,3rem + 5vw,7.5rem)}
 .sec + .sec{border-top:1px solid var(--border-soft)}
+/* 앞 섹션에 이어지는 섹션(Other Projects): 구분선 없이 붙인다 */
+.sec + .sec.sec-cont{border-top:0;padding-top:0}
+.sec:has(+ .sec-cont){padding-bottom:clamp(3rem,2.5rem + 2.5vw,4.5rem)}
 .sec-head{display:flex;align-items:baseline;gap:1rem;margin-bottom:clamp(2.25rem,2rem + 2vw,3.5rem)}
 h2{font-size:clamp(1.6rem,1.3rem + 1.5vw,2.4rem);font-weight:700;letter-spacing:-0.02em;line-height:1.3}
 .sec-desc{margin:-1.5rem 0 3rem;color:var(--fg-3);font-size:.95rem;max-width:52ch}
@@ -568,7 +571,7 @@ figcaption{margin-top:.85rem;font-size:.9rem;color:var(--fg-3);max-width:52ch}
   </section>
 
   <!-- ── 01b other projects ── -->
-  <section class="sec" id="other">
+  <section class="sec sec-cont" id="other">
     <div class="shell">
       <div class="sec-head"><h2>Other Projects</h2></div>
       <div class="archive" style="margin-top:0">
