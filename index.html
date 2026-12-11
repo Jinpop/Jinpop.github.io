@@ -213,6 +213,57 @@ h3{font-size:clamp(1.35rem,1.2rem + .8vw,1.8rem);font-weight:700;letter-spacing:
   .rag-card::after{display:none}
 }
 
+/* SoniType: 앙상블 비교 표 */
+.ens-wrap{margin-top:.9rem;overflow-x:auto}
+.ens{width:100%;border-collapse:collapse;font-size:.84rem;font-variant-numeric:tabular-nums}
+.ens th{padding:.45rem .6rem;border-bottom:1px solid var(--border);font-weight:600;color:var(--fg-3);text-align:right;white-space:nowrap}
+.ens td{padding:.5rem .6rem;border-bottom:1px solid var(--border-soft);text-align:right;color:var(--fg-2);white-space:nowrap}
+.ens th:first-child,.ens td.m{text-align:left;padding-left:0}
+.ens tr.base td{color:var(--fg-3)}
+.ens tr.base td.m{color:var(--fg-2)}
+.ens tr.base+tr:not(.base) td{border-top:1px solid var(--border)}
+.ens td.m{color:var(--fg)}
+.ens b{font-weight:700;color:var(--fg)}
+.ens tr.on td{background:color-mix(in oklab,var(--accent) 9%,transparent)}
+.ens .tag{margin-left:.4rem;font-size:.72rem;font-weight:600;color:var(--accent)}
+/* SoniType: 학습 시간 막대 */
+.tbar{margin-top:1rem}
+.tb{max-width:40rem}
+.tb-key{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;font-size:.82rem;color:var(--fg-3)}
+.tb-key span{display:flex;align-items:center;gap:.4rem}
+.tb-key b{font-weight:700;color:var(--fg-2)}
+.tb-key i,.tb-t i{display:block;height:.7rem}
+.tb-key i{width:.7rem;border-radius:2px}
+.tbar .w{background:color-mix(in oklab,var(--fg) 34%,transparent)}
+.tbar .c{background:var(--accent)}
+.tb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.55rem .8rem;align-items:center;margin-top:.7rem;font-size:.88rem}
+.tb-l{color:var(--fg-2)}
+.tb-t{display:flex;height:.7rem;border-radius:2px;overflow:hidden}
+.tb-v{font-variant-numeric:tabular-nums;font-weight:600;color:var(--fg)}
+.tbar .st-n{margin-top:.7rem;max-width:none}
+/* SoniType: 박수 → 이미지 → 판정 → 키 입력 */
+.flow-fig{margin-top:1.1rem;max-width:54rem}
+.flow-fig .rag-cap{max-width:none}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:1.5rem}
+.fl{position:relative;display:flex;flex-direction:column;border:1px solid var(--border);border-radius:8px;padding:.7rem .85rem .8rem;background:var(--surface)}
+.fl:nth-child(-n+3)::after{content:"\2192";position:absolute;right:-1.2rem;top:50%;transform:translateY(-50%);color:var(--fg-3);font-size:.9rem}
+.fl-vis{height:7.5rem;margin:.55rem 0 .6rem;display:flex;align-items:center;justify-content:center}
+.fl-vis svg{width:100%;height:100%;color:var(--fg-2)}
+.fl-vis img{height:100%;width:auto;aspect-ratio:1;border-radius:4px}
+.fl b{font-size:.92rem;font-weight:700;letter-spacing:-0.01em;line-height:1.35;color:var(--fg)}
+.fl-bars{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.14rem .45rem;align-items:center;font-size:.72rem;line-height:1.2;color:var(--fg-3);font-variant-numeric:tabular-nums}
+.fl-bars i{display:block;height:.42rem;border-radius:1px;background:linear-gradient(90deg,var(--was,color-mix(in oklab,var(--fg) 34%,transparent)) calc(var(--v)*1%),transparent 0),var(--border-soft)}
+.fl-bars .on{color:var(--accent);font-weight:700}
+.fl-bars i.on{--was:var(--accent)}
+.fl-key{display:flex;flex-direction:column;align-items:center;gap:.45rem}
+.fl-key kbd{display:grid;place-items:center;width:3.4rem;height:3.2rem;border:1px solid var(--border);border-bottom-width:4px;border-radius:9px;font-size:1.5rem;font-weight:700;line-height:1;color:var(--accent);background:var(--bg)}
+.fl-key span{font-size:.82rem;font-weight:600;color:var(--accent)}
+@media (max-width:640px){
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+  .fl::after{display:none}
+  .fl-vis{height:6.5rem}
+}
+
 /* 펼치기 항목 — 한 줄 요약 + 세부 */
 .more{margin-top:2.1rem;max-width:50rem}
 .more-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .6rem;padding-bottom:.6rem;border-bottom:1px solid var(--border-soft);font-size:.92rem;font-weight:700;line-height:1.4;color:var(--accent)}
@@ -563,6 +614,130 @@ figcaption{margin-top:.85rem;font-size:.9rem;color:var(--fg-3);max-width:52ch}
                 <img src="img/notice-hub-analytics.webp?v=2" width="1640" height="524" loading="lazy" decoding="async" alt="Vercel Analytics 대시보드 — 2026년 6월 29일부터 12월 4일까지 방문자 2,595명, 페이지뷰 7,222회. 7월 초에 가장 많았고 11월부터 다시 늘어남">
                 <figcaption>Vercel Analytics, 2026.06.29–12.04</figcaption>
               </figure></div>
+            </details>
+          </div>
+        </div>
+      </article>
+
+      <!-- SoniType -->
+      <article class="case" id="sonitype">
+        <p class="meta"><span class="role">Team of 2</span><span>PyTorch</span><span>ONNX</span><span>Raspberry Pi 5 + DEEPX NPU</span></p>
+        <div class="title"><h3>SoniType — 비언어 소리로 키보드 입력</h3><span class="when">2026.11 — 12</span></div>
+        <p class="case-lede">비언어 소리를 키 입력으로 바꾸는 온디바이스 AI 프로젝트입니다.</p>
+        <p class="case-links">
+          <a class="ext" href="https://github.com/SoniType" target="_blank" rel="noopener">GitHub</a>
+        </p>
+        <figure class="flow-fig" aria-label="박수 2번이 키 입력이 되는 과정. 1 마이크로 들어온 박수 2번의 소리, 2 log-Mel 이미지로 변환, 3 CNN이 7종 중 박수 2회를 0.81로 판정, 4 다음 슬라이드 키 입력.">
+          <p class="rag-head">박수 2번이 키 입력이 되기까지<span>실제 녹음과 모델 출력</span></p>
+          <div class="flow">
+            <div class="fl">
+              <span class="rag-no">01<span class="rag-tag">MIC</span></span>
+              <div class="fl-vis"><svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M1.25 49.1V50.9 M3.75 49.1V50.9 M6.25 49.1V50.9 M8.75 49.1V50.9 M11.25 49.1V50.9 M13.75 49.1V50.9 M16.25 49.1V50.9 M18.75 49.1V50.9 M21.25 49.1V50.9 M23.75 49.1V50.9 M26.25 49.1V50.9 M28.75 49.1V50.9 M31.25 49.1V50.9 M33.75 49.1V50.9 M36.25 49.1V50.9 M38.75 49.1V50.9 M41.25 49.1V50.9 M43.75 49.1V50.9 M46.25 49.1V50.9 M48.75 49.1V50.9 M51.25 49.1V50.9 M53.75 49.1V50.9 M56.25 49.1V50.9 M58.75 49.1V50.9 M61.25 49.1V50.9 M63.75 49.1V50.9 M66.25 49.1V50.9 M68.75 49.1V50.9 M71.25 25.7V74.3 M73.75 24.2V75.8 M76.25 39.6V60.4 M78.75 42.5V57.5 M81.25 43.7V56.3 M83.75 47.1V52.9 M86.25 48.0V52.0 M88.75 48.4V51.6 M91.25 48.5V51.5 M93.75 49.1V50.9 M96.25 49.1V50.9 M98.75 4.0V96.0 M101.25 20.0V80.0 M103.75 32.7V67.3 M106.25 39.2V60.8 M108.75 41.3V58.7 M111.25 45.3V54.7 M113.75 47.2V52.8 M116.25 47.7V52.3 M118.75 48.7V51.3 M121.25 49.1V50.9 M123.75 49.1V50.9 M126.25 49.1V50.9 M128.75 49.1V50.9 M131.25 49.1V50.9 M133.75 49.1V50.9 M136.25 49.1V50.9 M138.75 49.1V50.9 M141.25 49.1V50.9 M143.75 49.1V50.9 M146.25 49.1V50.9 M148.75 49.1V50.9 M151.25 49.1V50.9 M153.75 49.1V50.9 M156.25 49.1V50.9 M158.75 49.1V50.9 M161.25 49.1V50.9 M163.75 49.1V50.9 M166.25 49.1V50.9 M168.75 49.1V50.9 M171.25 49.1V50.9 M173.75 49.1V50.9 M176.25 49.1V50.9 M178.75 49.1V50.9 M181.25 49.1V50.9 M183.75 49.1V50.9 M186.25 49.1V50.9 M188.75 49.1V50.9 M191.25 49.1V50.9 M193.75 49.1V50.9 M196.25 49.1V50.9 M198.75 49.1V50.9" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke" fill="none"/></svg></div>
+              <b>박수 2번</b>
+            </div>
+            <div class="fl">
+              <span class="rag-no">02<span class="rag-tag">BOARD</span></span>
+              <div class="fl-vis"><img src="img/sonitype-clap-logmel.webp" width="256" height="256" loading="lazy" decoding="async" alt="박수 2번의 log-Mel 이미지. 세로 줄 두 개가 보인다"></div>
+              <b>이미지로 변환</b>
+            </div>
+            <div class="fl">
+              <span class="rag-no">03<span class="rag-tag llm">NPU</span></span>
+              <div class="fl-vis"><div class="fl-bars">
+                <span>휘파람 ↗</span><i style="--v:1.5"></i><span>0.01</span>
+                <span>휘파람 ↘</span><i style="--v:1.5"></i><span>0.01</span>
+                <span>혀 차기</span><i style="--v:1.5"></i><span>0.01</span>
+                <span>쉬</span><i style="--v:1.5"></i><span>0.01</span>
+                <span class="on">박수</span><i class="on" style="--v:81.3"></i><span class="on">0.81</span>
+                <span>말소리</span><i style="--v:1.5"></i><span>0.01</span>
+                <span>배경</span><i style="--v:15.0"></i><span>0.15</span>
+              </div></div>
+              <b>CNN 판정</b>
+            </div>
+            <div class="fl">
+              <span class="rag-no">04<span class="rag-tag">LAPTOP</span></span>
+              <div class="fl-vis fl-key"><kbd>→</kbd><span>다음 슬라이드</span></div>
+              <b>키 입력</b>
+            </div>
+          </div>
+          <figcaption class="rag-cap">박수 말고도 휘파람, 혀 차기, 쉬를 각각 다른 키에 연결했고, 말소리와 주변 소음은 비명령 클래스로 분류해 키 입력이 되지 않게 했습니다.</figcaption>
+        </figure>
+        <dl class="ps">
+          <dt>문제</dt><dd>명령 소리는 직접 녹음해야 해서 데이터 수집이 어려웠고, 그만큼 처음 듣는 사람의 소리에 대한 <b>일반화 성능이 낮았습니다.</b></dd>
+          <dt>해결</dt><dd>지인 2명에게 녹음을 부탁해 평가 데이터를 따로 확보하고, 일반화 성능을 재며 많이 틀리는 유형을 분석했습니다. 찾은 원인마다 <b>그에 맞는 증강을 만들어</b> 해결했습니다.</dd>
+          <dt>역할</dt><dd>데이터 구성, 모델 학습, ONNX 변환을 맡았고, 팀원이 NPU 보드 서빙을 맡았습니다.</dd>
+        </dl>
+
+        <div class="case-body">
+          <dl class="kmetrics">
+            <div><dt>새 화자 정확도 <span class="nb">(개선 전 66.1%)</span></dt><dd>92.0%</dd></div>
+            <div><dt>연속 녹음 정확도 <span class="nb">(개선 전 53.3%)</span></dt><dd>94.4%</dd></div>
+            <div><dt>보드 명령 인식 <span class="nb">(개선 전 43/45)</span></dt><dd>45/45</dd></div>
+          </dl>
+
+          <div class="more">
+            <p class="more-head">주요 작업<span>눌러서 자세히 보기</span></p>
+            <details class="item" id="st-speaker">
+              <summary><span class="i-t">화자 일반화</span><span class="i-r">다른 사람 박수 recall 0.28 → 0.98 <span class="nb">(데이터 v1 → v4)</span></span></summary>
+              <div class="i-b">
+                <dl class="facts">
+                  <dt>평가</dt><dd>추가로 받은 2명의 녹음은 학습에 쓰지 않고 평가용으로 고정했습니다. 샘플 327개와 함께, 실제 데모 환경처럼 연속 녹음을 0.125초씩 옮기며 1초로 자른 창 520개로 쟀습니다.</dd>
+                  <dt>원인</dt><dd>두 번 치는 박수 간격이 저는 0.15초, 팀원은 0.22초라 모델이 한 사람의 박자에 맞춰져 있었습니다.</dd>
+                  <dt>처리</dt><dd>데이터를 세 번 고쳤습니다. 팀원 녹음을 더하고, 한 번만 친 소리 594개를 '무시'로 학습시키고, 0으로 채운 무음 샘플 949개를 뺐습니다. 기기마다 6&nbsp;kHz 위 고음이 달라 모델이 녹음 기기를 단서로 쓸 수 있어, 모든 녹음에 6&nbsp;kHz 필터를 걸었습니다.</dd>
+                  <dt>결과</dt><dd>같은 ResNet-18, 같은 평가 세트에서 박수 recall 0.28 → 0.98, 연속 녹음 정확도 0.53 → 0.89.</dd>
+                </dl>
+              </div>
+            </details>
+            <details class="item" id="st-aug">
+              <summary><span class="i-t">오류 유형별 증강</span><span class="i-r">소리가 1초 구간 끝에 걸릴 때 <span class="nb">59% → 90%,</span> 새 화자 휘파람 <span class="nb">9% → 81%</span></span></summary>
+              <div class="i-b">
+                <ol class="gains">
+                  <li>
+                    <div><b class="st-t">Wide time shift</b><span class="st-d">모델은 소리를 1초씩 잘라 듣는데, 소리가 그 1초의 앞뒤 끝에 걸리면 정답률이 0.6 아래로 떨어졌습니다. 학습 때 소리를 늘 가운데쯤에만 놓았기 때문이라, 1초 안 아무 위치에나 놓고 학습하게 바꿨습니다.</span></div>
+                    <div><span class="st-m">소리가 끝에 걸릴 때 정답률</span><span class="st-v">58.6% <i>→</i> <b>89.7%</b></span><span class="st-b" style="--a:58.6;--b:89.7" aria-hidden="true"></span></div>
+                  </li>
+                  <li>
+                    <div><b class="st-t">Pitch shift</b><span class="st-d">학습 휘파람이 저 한 사람(0.9~1.9&nbsp;kHz) 것뿐이라 음역이 높은 사람(2.1~2.8&nbsp;kHz)을 못 맞혔습니다. 휘파람 음 높이를 −4~+7반음 옮겨 학습했습니다.</span></div>
+                    <div><span class="st-m">새 화자 휘파람(하강)</span><span class="st-v">9.4% <i>→</i> <b>81.2%</b></span><span class="st-b" style="--a:9.4;--b:81.2" aria-hidden="true"></span></div>
+                  </li>
+                </ol>
+                <p class="st-n">ResNet-18에 위에서부터 차례로 더하며 쟀습니다.</p>
+              </div>
+            </details>
+            <details class="item" id="st-speed">
+              <summary><span class="i-t">학습 속도 개선</span><span class="i-r">Colab의 전처리 병목, epoch당 데이터 대기 <span class="nb">25.5초 → 0.64초</span></span></summary>
+              <div class="i-b">
+                <p>특징 추출과 증강 같은 전처리는 batch마다 CPU에서 합니다. 처음 학습하던 Colab은 CPU가 2개뿐이라 이 작업이 병목이었고, epoch 29.6초 중 25.5초를 GPU가 데이터를 기다리는 데 썼습니다. CPU가 많은 A5000 GPU 인스턴스를 대여해 DataLoader worker를 9개로 늘리자 대기가 0.64초로 줄었고, 덕분에 증강을 하나씩 따로 학습해 비교할 수 있었습니다.</p>
+                <figure class="tbar" aria-label="epoch 한 번 걸린 시간. Colab은 29.6초 중 데이터 대기 25.5초, A5000 GPU 인스턴스는 2.45초 중 데이터 대기 0.64초.">
+                  <p class="tb-key"><b>epoch당 소요 시간</b><span><i class="w"></i>데이터 대기 (CPU)</span><span><i class="c"></i>GPU 계산</span></p>
+                  <div class="tb">
+                    <span class="tb-l">Colab T4</span><span class="tb-t"><i class="w" style="width:86.1%"></i><i class="c" style="width:13.9%"></i></span><span class="tb-v">29.6초</span>
+                    <span class="tb-l">A5000</span><span class="tb-t"><i class="w" style="width:2.2%"></i><i class="c" style="width:6.1%"></i></span><span class="tb-v">2.45초</span>
+                  </div>
+                  <figcaption class="st-n">GPU 연산 시간 단축(4.1초 → 1.8초)은 T4에서 A5000으로 바뀐 하드웨어 차이에 따른 것입니다.</figcaption>
+                </figure>
+              </div>
+            </details>
+            <details class="item" id="st-deploy">
+              <summary><span class="i-t">앙상블과 보드 배포</span><span class="i-r">ResNet-18 + MobileNetV2 앙상블, <span class="nb">보드 명령 인식</span> <span class="nb">43/45 → 45/45</span></span></summary>
+              <div class="i-b">
+                <p>두 모델이 잘 맞히는 지표가 달라, softmax 확률 평균을 ONNX 그래프 하나로 합쳤습니다.</p>
+                <div class="ens-wrap">
+                <table class="ens">
+                  <thead><tr><th>모델</th><th>test F1</th><th>오인식</th><th>새 화자</th><th>연속 녹음</th></tr></thead>
+                  <tbody>
+                    <tr class="base"><td class="m">ResNet-18 M5</td><td>0.967</td><td>0.51%</td><td>90.5%</td><td>86.9%</td></tr>
+                    <tr class="base"><td class="m">MobileNetV2 M5</td><td>0.960</td><td>0.51%</td><td>93.6%</td><td>92.1%</td></tr>
+                    <tr><td class="m">R Wide+Pitch + M M5</td><td><b>0.972</b></td><td><b>0.33%</b></td><td><b>94.8%</b></td><td>90.6%</td></tr>
+                    <tr class="on"><td class="m">R Wide + M M5<span class="tag">보드</span></td><td>0.967</td><td>0.47%</td><td>92.0%</td><td><b>94.4%</b></td></tr>
+                    <tr><td class="m">R M5 + M M5</td><td>0.969</td><td>0.44%</td><td>92.0%</td><td>89.2%</td></tr>
+                    <tr><td class="m">R Wide + M Wide</td><td>0.963</td><td>0.55%</td><td>85.0%</td><td>91.2%</td></tr>
+                  </tbody>
+                </table>
+                </div>
+                <p class="st-n">위 두 줄은 단일 모델(기준), 아래는 앙상블입니다. R = ResNet-18, M = MobileNetV2, M5 = Wide + Pitch + Hard negative. 오인식은 말소리·배경을 명령으로 잘못 분류한 비율이고, 굵은 글씨는 열별 최고값입니다.</p>
+                <p>후보 7개를 보드로 넘기기 전에 원본 모델과 ONNX의 예측이 test 2,868개에서 모두 같은지 확인했습니다.</p>
+                <p>팀원이 만든 NPU 파이프라인에서 3분 연속 입력(명령 45개)을 돌린 결과, 첫 모델은 명령 43개를 인식했고, 최종 모델은 45개를 모두 인식했습니다. 명령이 없는데 키가 나간 경우는 1번이었습니다.</p>
+              </div>
             </details>
           </div>
         </div>
